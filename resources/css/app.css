@@ -1,0 +1,65 @@
+@import "tailwindcss";
+@reference "tailwindcss";
+
+@theme {
+  --font-helvetica: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --color-secondary: #1a1a1a; 
+  --color-primary: #86423B;
+}
+
+:root {
+  font-family: var(--font-helvetica);
+}
+
+@layer utilities {
+  .drop-shadow-glow {
+    filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.3));
+  }
+  
+  .footer button {
+    @apply text-[#86423B] font-normal transition;
+  }
+
+  .footer button:hover {
+    @apply text-white;
+  }
+}
+
+/* =========================================
+   SPOTLIGHT CURSOR STYLES (REVISI WARNA)
+   ========================================= */
+
+.cursor-spotlight {
+    display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .cursor-spotlight {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 500px;
+        height: 500px;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        will-change: transform, background;
+        transition: background 0.2s ease; /* Transisi ganti warna */
+        
+        /* STATE 1: BACKGROUND TERANG (DEFAULT)
+           Warna: Merah Primary (#86423B)
+           Opacity: 0.25 (Cukup tebal biar kelihatan di putih)
+        */
+        background: radial-gradient(circle, rgba(134, 66, 59, 0.199) 0%, rgba(134, 66, 59, 0) 50%);
+    }
+
+    /* STATE 2: BACKGROUND GELAP (ON-DARK)
+       Warna: Putih (#FFFFFF)
+       Opacity: 0.1 (Tipis aja biar ga keterangan/silau)
+    */
+    .cursor-spotlight.on-dark {
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 50%);
+    }
+}
